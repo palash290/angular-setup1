@@ -1,0 +1,45 @@
+<div class="cart-overlay" [class.open]="isOpen()" (click)="toggleCart.emit()"></div>
+<div class="cart-sidebar" [class.open]="isOpen()">
+  <div class="cart-header">
+    <div class="cart-heading">
+      <div class="cart-kicker">Freshly Scooped</div>
+      <h3>Your Order <span>🛒</span></h3>
+    </div>
+    <button class="cart-close" (click)="toggleCart.emit()" aria-label="Close cart">✕</button>
+  </div>
+
+  <div class="cart-items">
+    @for (item of cartItems(); track item.name; let idx = $index) {
+      <div class="cart-item">
+        <div class="cart-item-emoji">{{ item.emoji }}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">{{ item.name }}</div>
+          <div class="cart-item-price">{{ item.price }}</div>
+        </div>
+        <div class="cart-qty">
+          <button class="qty-btn" (click)="changeQty.emit({ idx, delta: -1 })">−</button>
+          <span class="qty-num">{{ item.qty }}</span>
+          <button class="qty-btn" (click)="changeQty.emit({ idx, delta: 1 })">+</button>
+        </div>
+      </div>
+    } @empty {
+      <div class="cart-empty">
+        <div class="cart-empty-emoji">🍦</div>
+        <h4>Your cart is empty</h4>
+        <p>Add some fan favourites, seasonal scoops, or a thick shake to get your order started.</p>
+        <div class="cart-empty-note">Handcrafted with real fruit and creamy goodness.</div>
+      </div>
+    }
+  </div>
+
+  <div class="cart-footer">
+    <div class="cart-total">
+      <div>
+        <span class="cart-total-label">Total</span>
+        <div class="cart-total-sub">Inclusive of happiness</div>
+      </div>
+      <span class="cart-total-value">₹{{ cartTotal() }}</span>
+    </div>
+    <button class="cart-place-order" (click)="placeOrder.emit()">Place Order</button>
+  </div>
+</div>

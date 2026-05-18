@@ -1,0 +1,83 @@
+<app-naturals-navbar
+  [currentPage]="currentPage()"
+  [scrolled]="scrolled()"
+  (navigate)="showPage($event)"
+  (openSearch)="openSearch()"
+  (toggleCart)="toggleCart()"
+></app-naturals-navbar>
+
+<app-naturals-search-overlay
+  [isOpen]="isSearchOpen()"
+  [query]="searchQuery()"
+  [results]="searchResults()"
+  [getCategoryLabel]="getCategoryLabel.bind(this)"
+  (queryChange)="searchQuery.set($event)"
+  (close)="closeSearch()"
+  (closeOnBackdrop)="closeSearchOnBg($event)"
+  (selectCategory)="searchSelect($event)"
+></app-naturals-search-overlay>
+
+<app-naturals-cart-sidebar
+  [isOpen]="isCartOpen()"
+  [cartItems]="cart()"
+  [cartTotal]="cartTotal()"
+  (toggleCart)="toggleCart()"
+  (changeQty)="changeQty($event.idx, $event.delta)"
+  (placeOrder)="showToast('🎉 Order placed! We will call you shortly.')"
+></app-naturals-cart-sidebar>
+
+<button class="cart-toggle-btn" (click)="toggleCart()">
+  🛒
+  <div class="cart-badge" [style.display]="cartCount() > 0 ? 'flex' : 'none'">{{ cartCount() }}</div>
+</button>
+
+<a href="https://wa.me/917314000097?text=Hi! I'd like to order from Naturals Ice Cream" class="wa-btn" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<div class="toast" [class.show]="isToastShow()">{{ toastMessage() }}</div>
+
+<main>
+  @switch (currentPage()) {
+    @case ('home') {
+      <app-naturals-home-page
+        [menuItems]="menuData"
+        [reviews]="reviewsData"
+        [seasonalItems]="seasonalItems"
+        (navigate)="showPage($event)"
+        (toggleCart)="toggleCart()"
+        (addToCart)="addToCart($event.emoji, $event.name, $event.price)"
+      ></app-naturals-home-page>
+    }
+    @case ('about') {
+      <app-naturals-about-page></app-naturals-about-page>
+    }
+    @case ('menu') {
+      <app-naturals-menu-page
+        [selectedCategory]="selectedCategory()"
+        [menuItems]="filteredMenuItems()"
+        [favouriteIds]="favs()"
+        [getCategoryLabel]="getCategoryLabel.bind(this)"
+        (filterCategory)="filterMenu($event)"
+        (toggleFav)="toggleFav($event.id, $event.event)"
+        (addToCart)="addToCart($event.emoji, $event.name, $event.price, $event.event)"
+      ></app-naturals-menu-page>
+    }
+    @case ('gallery') {
+      <app-naturals-gallery-page [galleryItems]="galleryData"></app-naturals-gallery-page>
+    }
+    @case ('reviews') {
+      <app-naturals-reviews-page
+        [reviews]="reviewsData"
+        [totalReviewsCount]="totalReviewsCount()"
+        [fiveStarReviewsCount]="fiveStarReviewsCount()"
+        [outletsCount]="outletsCount()"
+        [yearsCount]="yearsCount()"
+      ></app-naturals-reviews-page>
+    }
+    @case ('contact') {
+      <app-naturals-contact-page (sendMessage)="showToast('✅ Message sent! We will respond within 24 hours.')"></app-naturals-contact-page>
+    }
+  }
+</main>
+
+<app-naturals-mobile-nav [currentPage]="currentPage()" (navigate)="showPage($event)"></app-naturals-mobile-nav>
+<app-naturals-footer (navigate)="showPage($event)"></app-naturals-footer>

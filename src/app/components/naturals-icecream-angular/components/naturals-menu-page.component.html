@@ -1,0 +1,42 @@
+<div class="page active">
+  <div class="menu-header">
+    <div class="section-label">Our Menu</div>
+    <h1 class="section-title">Every Scoop Tells a Story</h1>
+    <p class="section-sub" style="margin:0 auto;">60+ flavours, all made with real fruits and natural ingredients. Find your favourite or discover something new.</p>
+
+    <div class="cat-filters">
+      <button class="cat-btn" [class.active]="selectedCategory() === 'all'" (click)="filterCategory.emit('all')">All Flavours</button>
+      <button class="cat-btn" [class.active]="selectedCategory() === 'fruit'" (click)="filterCategory.emit('fruit')">🍓 Fruit Ice Creams</button>
+      <button class="cat-btn" [class.active]="selectedCategory() === 'seasonal'" (click)="filterCategory.emit('seasonal')">🌿 Seasonal Specials</button>
+      <button class="cat-btn" [class.active]="selectedCategory() === 'sundae'" (click)="filterCategory.emit('sundae')">🍨 Sundaes</button>
+      <button class="cat-btn" [class.active]="selectedCategory() === 'waffle'" (click)="filterCategory.emit('waffle')">🧇 Waffle Cones</button>
+      <button class="cat-btn" [class.active]="selectedCategory() === 'shake'" (click)="filterCategory.emit('shake')">🥤 Shakes</button>
+      <button class="cat-btn" [class.active]="selectedCategory() === 'cake'" (click)="filterCategory.emit('cake')">🎂 Ice Cream Cakes</button>
+    </div>
+  </div>
+
+  <div class="menu-grid">
+    @for (item of menuItems(); track item.id) {
+      <div class="menu-card reveal" [style.background]="item.bg || 'rgba(255,255,255,0.04)'">
+        @if (item.badge) { <div class="menu-badge">{{ item.badge }}</div> }
+        <div class="menu-card-img" [style.background]="item.bg || 'rgba(255,255,255,0.03)'">
+          <span style="font-size:5rem;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.3))">{{ item.emoji }}</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-cat">{{ getCategoryLabel()(item.cat) }}</div>
+          <div class="menu-card-name">{{ item.name }}</div>
+          <div class="menu-card-desc">{{ item.desc }}</div>
+          <div class="menu-card-footer">
+            <span class="menu-price">{{ item.price }}</span>
+            <div class="menu-actions">
+              <button class="btn-fav" [class.active]="favouriteIds().has(item.id)" (click)="toggleFav.emit({ id: item.id, event: $event })">
+                {{ favouriteIds().has(item.id) ? '❤️' : '🤍' }}
+              </button>
+              <button class="btn-cart" (click)="addToCart.emit({ emoji: item.emoji, name: item.name, price: item.price, event: $event })">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

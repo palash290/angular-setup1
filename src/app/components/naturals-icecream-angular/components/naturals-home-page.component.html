@@ -1,0 +1,129 @@
+<div class="page active">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <span class="float-elem f1">🍋</span>
+    <span class="float-elem f2">🥭</span>
+    <span class="float-elem f3">🍓</span>
+    <span class="float-elem f4">🥥</span>
+    <span class="float-elem f5">🍇</span>
+    <span class="float-elem f6">🍑</span>
+
+    <div class="hero-content">
+      <div class="hero-badge">⭐ 4.5 Rating | 952+ Happy Customers</div>
+      <h1>Fresh.<em>Natural.</em>Delicious.</h1>
+      <p class="hero-sub">Made with real fruits, milk, dry fruits & love. Every scoop tells a story of pure, natural goodness since 1984.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" (click)="navigate.emit('menu')">Explore Flavours 🍨</button>
+        <button class="btn-outline" (click)="toggleCart.emit()">Order Now →</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num">40+</div><div class="stat-label">Years of Love</div></div>
+        <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Natural Ingredients</div></div>
+        <div class="stat-item"><div class="stat-num">60+</div><div class="stat-label">Unique Flavours</div></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-scoop-ring">
+        <div class="scoop-circle"></div>
+        <div class="scoop-item">🥭</div>
+        <div class="scoop-item">🍓</div>
+        <div class="scoop-item">🥥</div>
+        <div class="scoop-item">🫐</div>
+        <div class="center-scoop">🍨</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flavors-section reveal">
+    <div class="flavors-head">
+      <div>
+        <div class="section-label">Popular Picks</div>
+        <div class="section-title">Fan Favourites</div>
+      </div>
+      <div class="slider-controls" aria-label="Fan favourites slider controls">
+        <button class="slider-btn" type="button" (click)="scrollFlavors('prev')" aria-label="Previous flavours">←</button>
+        <button class="slider-btn" type="button" (click)="scrollFlavors('next')" aria-label="Next flavours">→</button>
+      </div>
+    </div>
+    <div class="flavors-slider">
+      <div class="flavors-track" #flavorsTrack>
+        @for (item of menuItems().slice(0, 8); track item.id) {
+          <div class="flavor-card reveal" [ngClass]="'fc-' + item.cat" (click)="addToCart.emit({ emoji: item.emoji, name: item.name, price: item.price })">
+            @if (item.badge) { <div class="fc-tag">{{ item.badge }}</div> }
+            <span class="fc-emoji">{{ item.emoji }}</span>
+            <div class="fc-name">{{ item.name }}</div>
+            <div class="fc-desc">{{ item.desc }}</div>
+            <div class="fc-footer">
+              <div class="fc-price">{{ item.price }} / scoop</div>
+              <button
+                class="fc-cart-btn"
+                type="button"
+                (click)="addToCart.emit({ emoji: item.emoji, name: item.name, price: item.price }); $event.stopPropagation()"
+              >
+                Add to cart
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="rating-section reveal">
+    <div class="rating-inner">
+      <div class="rating-main">
+        <div class="rating-num">4.5</div>
+        <div class="rating-stars">⭐⭐⭐⭐⭐</div>
+        <div class="rating-count">Based on 952+ Reviews</div>
+      </div>
+      <div class="rating-bars">
+        <div class="rbar"><span class="rbar-label">5★</span><div class="rbar-track"><div class="rbar-fill" style="width:72%"></div></div><span style="font-size:0.78rem;color:rgba(255,248,240,0.4);">72%</span></div>
+        <div class="rbar"><span class="rbar-label">4★</span><div class="rbar-track"><div class="rbar-fill" style="width:18%"></div></div><span style="font-size:0.78rem;color:rgba(255,248,240,0.4);">18%</span></div>
+        <div class="rbar"><span class="rbar-label">3★</span><div class="rbar-track"><div class="rbar-fill" style="width:7%"></div></div><span style="font-size:0.78rem;color:rgba(255,248,240,0.4);">7%</span></div>
+        <div class="rbar"><span class="rbar-label">2★</span><div class="rbar-track"><div class="rbar-fill" style="width:2%"></div></div><span style="font-size:0.78rem;color:rgba(255,248,240,0.4);">2%</span></div>
+        <div class="rbar"><span class="rbar-label">1★</span><div class="rbar-track"><div class="rbar-fill" style="width:1%"></div></div><span style="font-size:0.78rem;color:rgba(255,248,240,0.4);">1%</span></div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:3.5rem;margin-bottom:12px;">🏆</div>
+        <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:600;color:var(--cream);">Best Natural Ice Cream</div>
+        <div style="font-size:0.82rem;color:rgba(255,248,240,0.4);margin-top:6px;">Indore's Favourite Since 1984</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="testimonials-section">
+    <div class="section-label">What People Say</div>
+    <div class="section-title">Love in every scoop</div>
+    <div class="testi-grid">
+      @for (item of reviews().slice(0, 3); track item.name) {
+        <div class="testi-card reveal">
+          <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testi-text">{{ item.text }}</p>
+          <div class="testi-author">
+            <div class="testi-avatar" [style.background]="item.color">{{ item.initial }}</div>
+            <div>
+              <div class="testi-name">{{ item.name }}</div>
+              <div class="testi-loc">{{ item.loc }}</div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="seasonal-section">
+    <div class="section-label">Right Now</div>
+    <div class="section-title">Seasonal Specials</div>
+    <p class="section-sub">These rare flavours appear only when the fruits are at their sweetest peak.</p>
+    <div class="seasonal-grid" style="margin-top:50px;">
+      @for (item of seasonalItems(); track item.name) {
+        <div class="seasonal-card reveal" (click)="addToCart.emit({ emoji: item.emoji, name: item.name, price: item.price })">
+          <div class="seasonal-bg" [style.background]="item.gradient">{{ item.emoji }}</div>
+          <div class="seasonal-overlay"></div>
+          <div class="seasonal-info"><div class="seasonal-name">{{ item.name }}</div><div class="seasonal-tag">{{ item.tag }} · {{ item.price }}</div></div>
+        </div>
+      }
+    </div>
+  </section>
+</div>

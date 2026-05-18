@@ -1,0 +1,17 @@
+<div class="page active">
+  <div class="gallery-header">
+    <div class="section-label">Our Gallery</div>
+    <h1 class="section-title">A Feast for the Eyes</h1>
+    <p class="section-sub" style="margin:0 auto 40px;">Real moments, real people, real joy captured one scoop at a time.</p>
+  </div>
+  <div class="gallery-grid">
+    @for (item of galleryItems(); track item.label) {
+      <div class="gallery-item reveal">
+        <div class="gallery-emoji-block" [style.height.px]="item.h" [style.font-size.px]="item.h / 3 > 50 ? item.h / 3 : 50">
+          {{ item.emoji }}
+        </div>
+        <div class="gallery-item-cap">{{ item.label }}</div>
+      </div>
+    }
+  </div>
+</div>

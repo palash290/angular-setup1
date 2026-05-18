@@ -1,0 +1,37 @@
+<div class="page active">
+  <div class="reviews-header">
+    <div class="section-label">Customer Reviews</div>
+    <h1 class="section-title">People love our natural flavours</h1>
+    <p class="section-sub" style="margin:0 auto;">Real reviews from real ice cream lovers.</p>
+  </div>
+
+  <div class="reviews-summary">
+    <div style="text-align:center;">
+      <div class="reviews-big-num">4.5</div>
+      <div class="reviews-big-stars">⭐⭐⭐⭐⭐</div>
+      <div class="reviews-count">Based on 952 Reviews</div>
+    </div>
+    <div class="counter-grid">
+      <div class="counter-card"><div class="counter-num">{{ totalReviewsCount() }}+</div><div class="counter-label">Total Reviews</div></div>
+      <div class="counter-card"><div class="counter-num">{{ fiveStarReviewsCount() }}+</div><div class="counter-label">5-Star Reviews</div></div>
+      <div class="counter-card"><div class="counter-num">{{ outletsCount() }}+</div><div class="counter-label">Outlets in India</div></div>
+      <div class="counter-card"><div class="counter-num">{{ yearsCount() }}+</div><div class="counter-label">Years of Trust</div></div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    @for (r of reviews(); track r.name) {
+      <div class="review-card reveal">
+        <div class="review-header">
+          <div class="review-avatar" [style.background]="r.color">{{ r.initial }}</div>
+          <div class="review-meta">
+            <h4>{{ r.name }}</h4>
+            <p>{{ r.loc }}</p>
+          </div>
+        </div>
+        <div class="review-stars">{{ '⭐'.repeat(r.stars) }}</div>
+        <p class="review-text">{{ r.text }}</p>
+      </div>
+    }
+  </div>
+</div>

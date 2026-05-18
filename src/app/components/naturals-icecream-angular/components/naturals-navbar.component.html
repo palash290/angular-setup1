@@ -1,0 +1,16 @@
+<nav id="mainNav" [class.scrolled]="scrolled()">
+  <div class="nav-logo" (click)="navigate.emit('home')">
+    <div class="nav-logo-icon">🍨</div>
+    <span class="nav-logo-text">Naturals <span>Ice Cream</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a (click)="navigate.emit('home')" [class.active]="currentPage() === 'home'">Home</a></li>
+    <li><a (click)="navigate.emit('about')" [class.active]="currentPage() === 'about'">About</a></li>
+    <li><a (click)="navigate.emit('menu')" [class.active]="currentPage() === 'menu'">Flavours</a></li>
+    <li><a (click)="navigate.emit('gallery')" [class.active]="currentPage() === 'gallery'">Gallery</a></li>
+    <li><a (click)="navigate.emit('reviews')" [class.active]="currentPage() === 'reviews'">Reviews</a></li>
+    <li><a (click)="navigate.emit('contact')" [class.active]="currentPage() === 'contact'">Contact</a></li>
+    <li><a (click)="openSearch.emit()" style="font-size:1rem; padding:8px 12px; opacity:0.6;">🔍</a></li>
+    <li><a (click)="toggleCart.emit()" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>

@@ -1,0 +1,7 @@
+<div class="mobile-nav">
+  <button class="mob-nav-btn" [class.active]="currentPage() === 'home'" (click)="navigate.emit('home')"><span class="mob-icon">🏠</span>Home</button>
+  <button class="mob-nav-btn" [class.active]="currentPage() === 'menu'" (click)="navigate.emit('menu')"><span class="mob-icon">🍦</span>Menu</button>
+  <button class="mob-nav-btn" [class.active]="currentPage() === 'gallery'" (click)="navigate.emit('gallery')"><span class="mob-icon">📸</span>Gallery</button>
+  <button class="mob-nav-btn" [class.active]="currentPage() === 'reviews'" (click)="navigate.emit('reviews')"><span class="mob-icon">⭐</span>Reviews</button>
+  <button class="mob-nav-btn" [class.active]="currentPage() === 'contact'" (click)="navigate.emit('contact')"><span class="mob-icon">📍</span>Contact</button>
+</div>
